@@ -3,7 +3,14 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router';
-import { BookOpen, Users, Globe, ArrowRight, CheckCircle, Quote } from 'lucide-react';
+import {
+  BookOpen,
+  Users,
+  Globe,
+  ArrowRight,
+  CheckCircle,
+  Quote,
+} from 'lucide-react';
 
 const Home = () => {
   const { t } = useTranslation();
@@ -17,7 +24,7 @@ const Home = () => {
 
   return (
     <div className="flex flex-col w-full">
-      {/* Hero Section */}
+      {/* HERO SECTION */}
       <section className="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img
@@ -37,6 +44,7 @@ const Home = () => {
           >
             {t('home.heroTitle')}
           </motion.h1>
+
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -45,17 +53,31 @@ const Home = () => {
           >
             {t('home.heroSubtitle')}
           </motion.p>
+
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
             className="flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
-            <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 px-10 py-7 text-xl rounded-full shadow-xl transition-all hover:scale-105 active:scale-95">
+            <Button
+              asChild
+              size="lg"
+              className="bg-accent text-accent-foreground hover:bg-accent/90 px-10 py-7 text-xl rounded-full shadow-xl transition-all hover:scale-105 active:scale-95"
+            >
               <Link to="/donate">{t('nav.donate')}</Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="border-2 border-white text-white hover:bg-white/20 px-10 py-7 text-xl rounded-full backdrop-blur-sm shadow-xl transition-all hover:scale-105 active:scale-95">
-              <Link to="/about/organisation">{t('home.learnMore')}</Link>
+
+            {/* FIXED LEARN MORE BUTTON */}
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="border-2 border-white text-white bg-white/10 hover:bg-white hover:text-primary px-10 py-7 text-xl rounded-full backdrop-blur-sm shadow-xl transition-all hover:scale-105 active:scale-95"
+            >
+              <Link to="/about/organisation">
+                {t('home.learnMore')}
+              </Link>
             </Button>
           </motion.div>
         </div>
@@ -103,7 +125,7 @@ const Home = () => {
               className="relative aspect-square md:aspect-video lg:aspect-square rounded-3xl overflow-hidden shadow-2xl"
             >
               <img
-                src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&h=800&fit=crop"
+                src="/img5.webp"
                 alt="Impact Illustration"
                 className="w-full h-full object-cover"
               />
@@ -147,19 +169,19 @@ const Home = () => {
                 title: t('nav.school'),
                 desc: 'Providing essential educational support to children from underprivileged backgrounds.',
                 icon: BookOpen,
-                image: 'https://images.unsplash.com/photo-1427504494785-405a60a7ee64?w=600&h=400&fit=crop'
+                image: '/img4.webp'
               },
               {
                 title: t('nav.literacy'),
                 desc: 'Adult literacy programs designed to improve reading, writing, and digital skills.',
                 icon: Globe,
-                image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop'
+                image: 'adult.jpg'
               },
               {
                 title: t('nav.job'),
                 desc: 'Practical vocational training to help young adults enter the workforce with confidence.',
                 icon: Users,
-                image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop'
+                image: '/job.jpg'
               }
             ].map((program, i) => (
               <motion.div
@@ -210,7 +232,11 @@ const Home = () => {
               viewport={{ once: true }}
               className="relative group rounded-3xl overflow-hidden aspect-video shadow-xl"
             >
-              <img src="https://images.unsplash.com/photo-1577993886730-cac3f26a0e2d?w=1200&h=600&fit=crop" alt="Project 1" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <img
+  src="/img1.jpg"
+  alt="Project 1"
+  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+/>
               <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent" />
               <div className="absolute bottom-0 left-0 p-8 text-white">
                 <span className="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs font-bold uppercase tracking-wider mb-4 inline-block">Literacy</span>
@@ -224,12 +250,17 @@ const Home = () => {
               viewport={{ once: true }}
               className="relative group rounded-3xl overflow-hidden aspect-video shadow-xl"
             >
-              <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=1200&h=600&fit=crop" alt="Project 2" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <img src="/img3.jpg" alt="Project 2" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div className="absolute inset-0 bg-gradient-to-t from-secondary/90 via-secondary/20 to-transparent" />
               <div className="absolute bottom-0 left-0 p-8 text-white">
                 <span className="px-3 py-1 bg-accent text-accent-foreground rounded-full text-xs font-bold uppercase tracking-wider mb-4 inline-block">Support</span>
-                <h3 className="text-2xl font-bold mb-2">Vocational Excellence Center</h3>
-                <p className="text-white/80 max-w-md">Launching our new training hub for technical skills and entrepreneurship mentorship.</p>
+                
+              <h3 className="text-2xl font-bold mb-2">
+  Infrastructure & Learning Spaces
+</h3>
+<p className="text-white/80 max-w-md">
+  Supporting the construction and improvement of community infrastructure to enhance access to education and training programs.
+</p>
               </div>
             </motion.div>
           </div>
@@ -302,14 +333,7 @@ const Home = () => {
             <div className="relative z-10 max-w-3xl mx-auto">
               <h2 className="text-3xl md:text-5xl font-bold mb-8">Ready to Make a Difference?</h2>
               <p className="text-xl text-white/80 mb-10">Join our community of supporters and help us reach even more people in need of education and literacy support.</p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 px-8 py-6 text-lg rounded-full">
-                  <Link to="/donate">{t('nav.donate')}</Link>
-                </Button>
-                <Button asChild variant="outline" size="lg" className="border-white/30 text-white hover:bg-white/10 px-8 py-6 text-lg rounded-full">
-                  <Link to="/contact">Volunteer With Us</Link>
-                </Button>
-              </div>
+              
             </div>
           </motion.div>
         </div>
